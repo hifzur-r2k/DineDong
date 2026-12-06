@@ -69,25 +69,6 @@
     <main class="main-content">
 
       <!-- ====================================================================
-           Top Center Dietary Filter (Directly Below Top Navigation Header)
-           ==================================================================== -->
-      <div class="top-diet-bar" id="topDietBar">
-        <div class="diet-filter-pill" id="dietFilterPill" role="radiogroup" aria-label="Filter dishes by diet">
-          <button type="button" class="diet-filter-btn active" data-filter="all" id="btnFilterAll" role="radio" aria-checked="true">
-            All
-          </button>
-          <button type="button" class="diet-filter-btn" data-filter="veg" id="btnFilterVeg" role="radio" aria-checked="false">
-            <span class="diet-btn-icon veg" aria-hidden="true"><span class="diet-dot"></span></span>
-            <span>Veg</span>
-          </button>
-          <button type="button" class="diet-filter-btn" data-filter="non-veg" id="btnFilterNonVeg" role="radio" aria-checked="false">
-            <span class="diet-btn-icon non-veg" aria-hidden="true"><span class="diet-dot"></span></span>
-            <span>Non-Veg</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- ====================================================================
            Hero Spotlight: Dish Title & Description (Designer Editorial Hierarchy)
            ==================================================================== -->
       <section class="hero-spotlight" id="heroSpotlight" aria-live="polite">
@@ -96,6 +77,21 @@
         <p class="spotlight-flavor-note" id="spotlightFlavorNote">
           Spiced golden potato batata vada, fiery garlic-peanut dry chutney, toasted buttered pav.
         </p>
+
+        <!-- Centered Dietary Filter (All / Veg / Non-Veg) -->
+        <div class="diet-filter-pill" id="dietFilterPill" role="radiogroup" aria-label="Filter dishes by diet">
+          <button type="button" class="diet-filter-btn active" data-filter="all" id="btnFilterAll" role="radio" aria-checked="true">
+            All
+          </button>
+          <button type="button" class="diet-filter-btn" data-filter="veg" id="btnFilterVeg" role="radio" aria-checked="false">
+            <span class="diet-dot veg" aria-hidden="true"></span>
+            <span>Veg</span>
+          </button>
+          <button type="button" class="diet-filter-btn" data-filter="non-veg" id="btnFilterNonVeg" role="radio" aria-checked="false">
+            <span class="diet-dot non-veg" aria-hidden="true"></span>
+            <span>Non-Veg</span>
+          </button>
+        </div>
 
         <div class="spotlight-actions" style="display: none;">
           <span class="spotlight-price" id="spotlightPrice">₹120</span>
@@ -115,7 +111,7 @@
         <div class="ring-stage" id="ringStage">
           
           <!-- Tall Centerpiece Dish Showcase Card with Veg/Non-Veg Icon, Price & Add Button -->
-          <div class="centerpiece-frame" id="centerpieceCard" role="region" aria-label="Selected Dish Showcase" title="Click image to lock / resume rotation">
+          <div class="centerpiece-frame" id="centerpieceCard" role="region" aria-label="Selected Dish Showcase">
             <!-- Single Veg / Non-Veg Indicator Icon Badge -->
             <div class="centerpiece-diet-badge veg" id="centerpieceDietBadge" title="Vegetarian">
               <span class="diet-marker"></span>
@@ -400,6 +396,77 @@
 
         <!-- Live Categorized Results List -->
         <div class="search-results-list" id="searchResultsList" role="list" aria-label="Dishes results"></div>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         "Tap-to-Peek" Dish Detail Bottom Sheet / Desktop Modal
+         ==================================================================== -->
+    <div class="dish-detail-backdrop" id="dishDetailBackdrop" aria-hidden="true">
+      <div class="dish-detail-sheet" id="dishDetailSheet" role="dialog" aria-modal="true" aria-labelledby="dishSheetName">
+        <!-- Slim Centered Drag Handle -->
+        <div class="dish-sheet-handle" id="dishSheetHandle" aria-hidden="true"></div>
+
+        <!-- Scrollable Sheet Body -->
+        <div class="dish-sheet-body" id="dishSheetBody">
+          <!-- Top Media with Overlaid Close Button -->
+          <div class="dish-sheet-media">
+            <img src="" alt="" class="dish-sheet-img" id="dishSheetImg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&q=80&auto=format&fit=crop'" />
+            <button type="button" class="dish-sheet-close" id="dishSheetCloseBtn" aria-label="Close dish details">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Editorial Title Block -->
+          <div class="dish-sheet-header">
+            <div class="dish-sheet-eyebrow-row">
+              <span class="diet-dot veg" id="dishSheetDietDot" aria-hidden="true"></span>
+              <span class="dish-sheet-eyebrow" id="dishSheetCategory">Street Delights</span>
+            </div>
+            <h2 class="dish-sheet-title" id="dishSheetName">Mumbai Masala Vada Pav</h2>
+            <p class="dish-sheet-desc" id="dishSheetDesc"></p>
+          </div>
+
+          <!-- Compact Hairline Metadata Strip -->
+          <div class="dish-meta-strip">
+            <div class="dish-meta-col">
+              <span class="dish-meta-label">Prep</span>
+              <span class="dish-meta-value" id="dishSheetPrep">~8 min</span>
+            </div>
+            <div class="dish-meta-col">
+              <span class="dish-meta-label">Portion</span>
+              <span class="dish-meta-value" id="dishSheetPortion">Serves 1</span>
+            </div>
+            <div class="dish-meta-col">
+              <span class="dish-meta-label">Spice</span>
+              <div class="dish-meta-spice" id="dishSheetSpice"></div>
+            </div>
+          </div>
+
+          <!-- Pairs Well With Section -->
+          <div class="dish-pairings-section" id="dishPairingsSection">
+            <div class="dish-pairings-header">PAIRS WELL WITH</div>
+            <div class="dish-pairings-list" id="dishPairingsList"></div>
+          </div>
+        </div>
+
+        <!-- Sticky Bottom Footer -->
+        <div class="dish-sheet-footer" id="dishSheetFooter">
+          <div class="dish-sheet-price-wrap">
+            <span class="dish-sheet-price num-tabular" id="dishSheetPrice">₹120</span>
+          </div>
+          <div class="dish-sheet-cta-wrap" id="dishSheetCtaWrap">
+            <button type="button" class="dish-sheet-add-btn" id="dishSheetAddBtn">Add to Order</button>
+            <div class="dish-sheet-stepper" id="dishSheetStepper" style="display: none;" role="group" aria-label="Adjust dish quantity">
+              <button type="button" class="dish-sheet-stepper-btn" id="dishSheetMinusBtn" aria-label="Decrease quantity">&minus;</button>
+              <span class="dish-sheet-stepper-qty num-tabular" id="dishSheetQtyVal">1</span>
+              <button type="button" class="dish-sheet-stepper-btn" id="dishSheetPlusBtn" aria-label="Increase quantity">&plus;</button>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 

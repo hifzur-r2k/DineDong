@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DINEDONG | 44-Dish Image Audit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #F6F4EF;
+      color: #181715;
+      padding: 24px 20px 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .audit-header {
+      max-width: 1280px;
+      margin: 0 auto 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #E5E1D8;
+    }
+    .audit-title-wrap h1 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .audit-title-wrap p {
+      font-size: 13px;
+      color: #6E6A63;
+      margin-top: 4px;
+    }
+    .audit-stats {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .stat-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid #E5E1D8;
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-pill.ok { color: #2E7D32; }
+    .stat-pill.err { color: #B71C1C; }
+
+    .audit-grid {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .audit-card {
+      background: #FFFFFF;
+      border: 1px solid #E5E1D8;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    @keyframes warmShimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    .audit-img-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background-color: #EAE5DC;
+      background-image: linear-gradient(105deg, #EAE5DC 20%, #F4F1EA 50%, #EAE5DC 80%);
+      background-size: 200% 100%;
+      animation: warmShimmer 1.6s ease-in-out infinite;
+      overflow: hidden;
+    }
+    .audit-img-box.is-img-loaded {
+      background-image: none;
+      animation: none;
+    }
+    .audit-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: 0;
+      transition: opacity 220ms ease;
+    }
+    .audit-img-box img.is-loaded {
+      opacity: 1;
+    }
+    .audit-index {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(24, 23, 21, 0.78);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+      z-index: 2;
+    }
+    .audit-meta {
+      padding: 12px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .audit-cat-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .audit-cat {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #8A8479;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .dot.veg { background: #2E7D32; }
+    .dot.non-veg { background: #B71C1C; }
+    .audit-dims {
+      font-size: 10.5px;
+      color: #8A8479;
+      font-variant-numeric: tabular-nums;
+    }
+    .audit-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: #181715;
+      line-height: 1.3;
+    }
+  </style>
+</head>
+<body>
+  <header class="audit-header">
+    <div class="audit-title-wrap">
+      <h1>Dinedong — All 44 Dishes Visual Image Audit</h1>
+      <p>Inspecting dish accuracy, uniqueness, resolution, and warm alabaster skeleton reveal.</p>
+    </div>
+    <div class="audit-stats">
+      <span class="stat-pill" id="statTotal">Total: 44</span>
+      <span class="stat-pill ok" id="statLoaded">Loaded: 0 / 44</span>
+      <span class="stat-pill" id="statUnique">Unique URLs: 0</span>
+      <span class="stat-pill err" id="statFailed" style="display:none;">Failed: 0</span>
+    </div>
+  </header>
+
+  <main class="audit-grid" id="auditGrid"></main>
+
+  <script type="module">
+    import { DISHES, getHighResUrl, FALLBACK_IMAGE_URL } from './dishes.js';
+
+    const grid = document.getElementById('auditGrid');
+    const statTotal = document.getElementById('statTotal');
+    const statLoaded = document.getElementById('statLoaded');
+    const statUnique = document.getElementById('statUnique');
+    const statFailed = document.getElementById('statFailed');
+
+    const urls = DISHES.map(d => getHighResUrl(d));
+    const uniqueCount = new Set(urls).size;
+    statTotal.textContent = `Total: ${DISHES.length}`;
+    statUnique.textContent = `Unique URLs: ${uniqueCount}`;
+    if (uniqueCount !== DISHES.length) {
+      statUnique.classList.add('err');
+    } else {
+      statUnique.classList.add('ok');
+    }
+
+    let loadedCount = 0;
+    let failedCount = 0;
+
+    function updateCounters() {
+      statLoaded.textContent = `Loaded: ${loadedCount} / ${DISHES.length}`;
+      if (failedCount > 0) {
+        statFailed.style.display = 'inline-block';
+        statFailed.textContent = `Failed: ${failedCount}`;
+      }
+    }
+
+    DISHES.forEach((dish, idx) => {
+      const card = document.createElement('article');
+      card.className = 'audit-card';
+
+      const imgBox = document.createElement('div');
+      imgBox.className = 'audit-img-box';
+
+      const badge = document.createElement('span');
+      badge.className = 'audit-index';
+      badge.textContent = `#${String(dish.id).padStart(2, '0')}`;
+
+      const img = document.createElement('img');
+      img.alt = dish.name;
+      img.loading = idx < 12 ? 'eager' : 'lazy';
+
+      const meta = document.createElement('div');
+      meta.className = 'audit-meta';
+      meta.innerHTML = `
+        <div class="audit-cat-row">
+          <span class="audit-cat">
+            <span class="dot ${dish.veg ? 'veg' : 'non-veg'}"></span>
+            ${dish.category}
+          </span>
+          <span class="audit-dims">loading…</span>
+        </div>
+        <h2 class="audit-name">${dish.name}</h2>
+      `;
+
+      const dimsEl = meta.querySelector('.audit-dims');
+
+      img.onload = () => {
+        img.classList.add('is-loaded');
+        imgBox.classList.add('is-img-loaded');
+        loadedCount += 1;
+        dimsEl.textContent = `${img.naturalWidth}×${img.naturalHeight}`;
+        updateCounters();
+      };
+
+      img.onerror = () => {
+        if (img.dataset.fallbackApplied) return;
+        img.dataset.fallbackApplied = '1';
+        failedCount += 1;
+        dimsEl.textContent = 'FALLBACK';
+        dimsEl.style.color = '#B71C1C';
+        img.src = FALLBACK_IMAGE_URL;
+        updateCounters();
+      };
+
+      img.src = getHighResUrl(dish);
+
+      imgBox.appendChild(badge);
+      imgBox.appendChild(img);
+      card.appendChild(imgBox);
+      card.appendChild(meta);
+      grid.appendChild(card);
+    });
+  </script>
+</body>
+</html>

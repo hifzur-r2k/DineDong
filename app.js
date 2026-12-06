@@ -152,7 +152,30 @@ const els = {
   searchClearBtn: document.getElementById('searchClearBtn'),
   searchDietSwitch: document.getElementById('searchDietSwitch'),
   dishSearchInput: document.getElementById('dishSearchInput'),
-  searchResultsList: document.getElementById('searchResultsList')
+  searchResultsList: document.getElementById('searchResultsList'),
+
+  // "Tap-to-Peek" Dish Detail Bottom Sheet
+  dishDetailBackdrop: document.getElementById('dishDetailBackdrop'),
+  dishDetailSheet: document.getElementById('dishDetailSheet'),
+  dishSheetHandle: document.getElementById('dishSheetHandle'),
+  dishSheetCloseBtn: document.getElementById('dishSheetCloseBtn'),
+  dishSheetBody: document.getElementById('dishSheetBody'),
+  dishSheetImg: document.getElementById('dishSheetImg'),
+  dishSheetDietDot: document.getElementById('dishSheetDietDot'),
+  dishSheetCategory: document.getElementById('dishSheetCategory'),
+  dishSheetName: document.getElementById('dishSheetName'),
+  dishSheetDesc: document.getElementById('dishSheetDesc'),
+  dishSheetPrep: document.getElementById('dishSheetPrep'),
+  dishSheetPortion: document.getElementById('dishSheetPortion'),
+  dishSheetSpice: document.getElementById('dishSheetSpice'),
+  dishPairingsSection: document.getElementById('dishPairingsSection'),
+  dishPairingsList: document.getElementById('dishPairingsList'),
+  dishSheetPrice: document.getElementById('dishSheetPrice'),
+  dishSheetAddBtn: document.getElementById('dishSheetAddBtn'),
+  dishSheetStepper: document.getElementById('dishSheetStepper'),
+  dishSheetMinusBtn: document.getElementById('dishSheetMinusBtn'),
+  dishSheetPlusBtn: document.getElementById('dishSheetPlusBtn'),
+  dishSheetQtyVal: document.getElementById('dishSheetQtyVal')
 };
 
 // ============================================================================
@@ -202,6 +225,58 @@ let lastNavBtnInteractionTime = 0;
 let lastHapticDishStep = 0;
 
 // ============================================================================
+// Warm Skeleton Reveal & Neighbor Preloading
+// ============================================================================
+const preloadedUrls = new Set();
+
+function preloadUrl(url) {
+  if (!url || preloadedUrls.has(url)) return;
+  preloadedUrls.add(url);
+  const img = new Image();
+  img.decoding = 'async';
+  img.src = url;
+}
+
+function preloadNeighborDishes(dish) {
+  if (!dish || !currentDishes || currentDishes.length === 0) return;
+  const idx = currentDishes.findIndex(d => d.id === dish.id);
+  if (idx === -1) return;
+  const len = currentDishes.length;
+  [-2, -1, 0, 1, 2].forEach(offset => {
+    const neighbor = currentDishes[(idx + offset + len) % len];
+    if (neighbor) {
+      preloadUrl(getHighResUrl(neighbor));
+      preloadUrl(getThumbnailUrl(neighbor));
+    }
+  });
+}
+
+function bindImageReveal(img, container = img ? img.parentElement : null) {
+  if (!img) return;
+  const markLoaded = () => {
+    img.classList.add('is-loaded');
+    if (container) container.classList.add('is-img-loaded');
+  };
+
+  img.onload = markLoaded;
+  img.onerror = () => {
+    if (img.dataset.fallbackApplied) {
+      markLoaded();
+      return;
+    }
+    img.dataset.fallbackApplied = '1';
+    img.src = FALLBACK_IMAGE_URL;
+  };
+
+  if (img.complete && img.naturalWidth > 0) {
+    markLoaded();
+  } else {
+    img.classList.remove('is-loaded');
+    if (container) container.classList.remove('is-img-loaded');
+  }
+}
+
+// ============================================================================
 // Responsive Proportioned Ring Radius (No PC or Mobile Clipping)
 // ============================================================================
 function getRingRadius() {
@@ -238,21 +313,25 @@ function buildFoodRing() {
 
     card.style.transform = `rotateY(${baseAngle}deg) translateZ(${radius}px)`;
 
-    const thumbUrl = getThumbnailUrl(dish.imageId);
+    const thumbUrl = getThumbnailUrl(dish);
 
-    // Pure borderless photo with double-sided orientation and rock-solid fallback
+    // Pure borderless photo with double-sided orientation and warm skeleton reveal
     card.innerHTML = `
       <div class="food-card-inner">
         <div class="card-face card-front">
-          <img src="${thumbUrl}" alt="${dish.name}" class="card-img" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE_URL}'" />
+          <img src="${thumbUrl}" alt="${escapeHtml(dish.name)}" class="card-img" loading="lazy" />
           <span class="card-cart-badge" style="display:none;"></span>
         </div>
         <div class="card-face card-back">
-          <img src="${thumbUrl}" alt="${dish.name}" class="card-img" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE_URL}'" />
+          <img src="${thumbUrl}" alt="${escapeHtml(dish.name)}" class="card-img" loading="lazy" />
           <span class="card-cart-badge" style="display:none;"></span>
         </div>
       </div>
     `;
+
+    card.querySelectorAll('.card-img').forEach(img => {
+      bindImageReveal(img, img.parentElement);
+    });
 
     // Hover (Desktop)
     card.addEventListener('mouseenter', () => {
@@ -287,7 +366,7 @@ function buildFoodRing() {
 
 function updateRingCartBadges() {
   cardElements.forEach(card => {
-    const dishId = card.dataset.dishId;
+    const dishId = parseInt(card.dataset.dishId, 10);
     const cartItem = state.cart.get(dishId);
     const badges = card.querySelectorAll('.card-cart-badge');
     badges.forEach(b => {
@@ -500,16 +579,22 @@ function updatePlatedCenterpiece(dish) {
   const nextImg = currentPlateImg === 'a' ? els.centerpieceImgB : els.centerpieceImgA;
   const prevImg = currentPlateImg === 'a' ? els.centerpieceImgA : els.centerpieceImgB;
 
-  const imgUrl = getHighResUrl(dish.imageId);
+  const imgUrl = getHighResUrl(dish);
+  preloadNeighborDishes(dish);
+
   if (nextImg && prevImg) {
-    nextImg.src = imgUrl;
+    delete nextImg.dataset.fallbackApplied;
     nextImg.alt = dish.name;
+    nextImg.src = imgUrl;
     nextImg.classList.add('active');
     prevImg.classList.remove('active');
+    bindImageReveal(nextImg, els.centerpieceCard);
     currentPlateImg = currentPlateImg === 'a' ? 'b' : 'a';
   } else if (els.centerpieceImg) {
-    els.centerpieceImg.src = imgUrl;
+    delete els.centerpieceImg.dataset.fallbackApplied;
     els.centerpieceImg.alt = dish.name;
+    els.centerpieceImg.src = imgUrl;
+    bindImageReveal(els.centerpieceImg, els.centerpieceCard);
   }
 }
 
@@ -589,16 +674,13 @@ if (els.centerpieceCard) {
     }
   });
 
-  // Click on centerpiece card image to toggle lock or unlock
+  // Tap on centerpiece dish photo (outside bottom frosted Price / "+ Add" bar) opens Tap-to-Peek Sheet
   els.centerpieceCard.addEventListener('click', (e) => {
-    // If clicking on Add Button, Stepper, or inside bottom bar, don't toggle lock
     if (e.target.closest('#centerpieceAddBtn') || e.target.closest('#centerpieceStepper') || e.target.closest('.centerpiece-bottom-bar')) return;
     e.stopPropagation();
-    if (state.isLocked || state.hoveredDish) {
-      unlockAndResume();
-    } else {
-      const targetDish = state.centerpieceActiveDish || currentDishes[state.currentFrontIndex] || currentDishes[0];
-      lockOnDish(targetDish, true);
+    const targetDish = state.lockedDish || state.hoveredDish || state.centerpieceActiveDish || currentDishes[state.currentFrontIndex] || currentDishes[0];
+    if (targetDish) {
+      openDishDetail(targetDish);
     }
   });
 }
@@ -696,7 +778,8 @@ document.addEventListener('click', (e) => {
       !e.target.closest('.ctrl-circle-btn') && 
       !e.target.closest('.order-drawer') && 
       !e.target.closest('.cart-nav-btn') &&
-      !e.target.closest('#floatingCartPill')) {
+      !e.target.closest('#floatingCartPill') &&
+      !e.target.closest('#dishDetailBackdrop')) {
     if (state.isLocked || state.hoveredDish || state.isPinnedByClick) {
       unlockAndResume();
     }
@@ -1062,7 +1145,11 @@ function addToOrder(dish, qty = 1) {
 
   updateOrderBadge(true);
   renderOrderDrawer();
-  updateCenterpieceAddButton(dish);
+
+  const currentDish = state.lockedDish || state.hoveredDish || state.centerpieceActiveDish || currentDishes[state.currentFrontIndex] || currentDishes[0];
+  if (currentDish && currentDish.id === dish.id) {
+    updateCenterpieceAddButton(currentDish);
+  }
 }
 
 function updateItemQuantity(dishId, delta) {
@@ -1117,6 +1204,7 @@ function updateOrderBadge(hasNewItemAdded = false) {
   renderFloatingCartPill(hasNewItemAdded);
   updateRingCartBadges();
   syncSearchRowSteppers();
+  syncDishDetailActions();
 }
 
 function renderOrderDrawer() {
@@ -1231,12 +1319,15 @@ function renderFloatingCartPill(hasNewItemAdded = false) {
     els.cartPillThumbs.innerHTML = '';
     const latestItems = items.slice().reverse().slice(0, 3);
     latestItems.forEach(it => {
+      const wrap = document.createElement('div');
+      wrap.className = 'cart-pill-thumb';
       const img = document.createElement('img');
-      img.src = getThumbnailUrl(it.dish.imageId);
+      img.className = 'dish-thumb-img';
       img.alt = it.dish.name;
-      img.className = 'cart-pill-thumb';
-      img.onerror = () => { img.src = FALLBACK_IMAGE_URL; };
-      els.cartPillThumbs.appendChild(img);
+      img.src = getThumbnailUrl(it.dish);
+      bindImageReveal(img, wrap);
+      wrap.appendChild(img);
+      els.cartPillThumbs.appendChild(wrap);
     });
   }
 
@@ -1683,7 +1774,9 @@ function renderSearchResults(query = '') {
       const descText = dish.flavorNote || dish.description || '';
 
       row.innerHTML = `
-        <img src="${getThumbnailUrl(dish.imageId)}" alt="${dish.name}" class="search-dish-thumb" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE_URL}'" />
+        <div class="search-dish-thumb">
+          <img src="${getThumbnailUrl(dish)}" alt="${escapeHtml(dish.name)}" class="dish-thumb-img" loading="lazy" />
+        </div>
         <div class="search-dish-info">
           <div class="search-dish-title-row">
             <span class="diet-dot ${dish.veg ? 'veg' : 'non-veg'}" title="${dish.veg ? 'Vegetarian' : 'Non-Vegetarian'}"></span>
@@ -1696,6 +1789,10 @@ function renderSearchResults(query = '') {
           ${renderRowActionButton(dish.id, inCartQty)}
         </div>
       `;
+
+      const thumbWrap = row.querySelector('.search-dish-thumb');
+      const thumbImg = thumbWrap ? thumbWrap.querySelector('.dish-thumb-img') : null;
+      bindImageReveal(thumbImg, thumbWrap);
 
       // Row click: Smoothly spin 3D ring to this dish
       row.addEventListener('click', (e) => {
@@ -1775,6 +1872,279 @@ if (els.searchDietSwitch) {
   });
 }
 
+// ============================================================================
+// "Tap-to-Peek" Dish Detail Bottom Sheet & Desktop Modal
+// ============================================================================
+let activeDetailDish = null;
+
+function renderSpiceIndicator(spiceLevel) {
+  if (!els.dishSheetSpice) return;
+  const level = Number.isFinite(spiceLevel) ? Math.max(0, Math.min(3, spiceLevel)) : 0;
+
+  if (level === 0) {
+    els.dishSheetSpice.innerHTML = `<span class="spice-mild-text">Mild / Sweet</span>`;
+    els.dishSheetSpice.setAttribute('aria-label', 'Spice level: Mild or Sweet');
+    return;
+  }
+
+  let dotsHtml = '';
+  for (let i = 1; i <= 3; i++) {
+    dotsHtml += `<span class="spice-dot${i <= level ? ' filled' : ''}" aria-hidden="true"></span>`;
+  }
+  els.dishSheetSpice.innerHTML = dotsHtml;
+  els.dishSheetSpice.setAttribute('aria-label', `Spice level: ${level} of 3`);
+}
+
+function renderDishPairings(dish) {
+  if (!els.dishPairingsList || !els.dishPairingsSection) return;
+  const pairingIds = Array.isArray(dish.pairings) ? dish.pairings : [];
+  const pairedDishes = pairingIds
+    .map(id => DISHES.find(d => d.id === id))
+    .filter(Boolean);
+
+  if (pairedDishes.length === 0) {
+    els.dishPairingsSection.style.display = 'none';
+    els.dishPairingsList.innerHTML = '';
+    return;
+  }
+
+  els.dishPairingsSection.style.display = 'flex';
+  els.dishPairingsList.innerHTML = '';
+
+  pairedDishes.forEach(pDish => {
+    const cartItem = state.cart.get(pDish.id);
+    const qty = cartItem ? cartItem.quantity : 0;
+
+    const row = document.createElement('div');
+    row.className = 'dish-pairing-row';
+    row.setAttribute('data-pairing-id', pDish.id);
+    row.innerHTML = `
+      <div class="dish-pairing-thumb">
+        <img src="${getThumbnailUrl(pDish)}" alt="${escapeHtml(pDish.name)}" class="dish-thumb-img" loading="lazy" />
+      </div>
+      <div class="dish-pairing-info">
+        <div class="dish-pairing-name-row">
+          <span class="diet-dot ${pDish.veg ? 'veg' : 'non-veg'}" aria-hidden="true"></span>
+          <span class="dish-pairing-name">${escapeHtml(pDish.name)}</span>
+        </div>
+        <span class="dish-pairing-price">₹${pDish.price}</span>
+      </div>
+      <div class="dish-pairing-action" data-pairing-action="${pDish.id}">
+        ${renderRowActionButton(pDish.id, qty)}
+      </div>
+    `;
+
+    const pairingThumbWrap = row.querySelector('.dish-pairing-thumb');
+    const pairingThumbImg = pairingThumbWrap ? pairingThumbWrap.querySelector('.dish-thumb-img') : null;
+    bindImageReveal(pairingThumbImg, pairingThumbWrap);
+
+    // Tapping a pairing row outside its "+ Add / stepper" previews that dish cleanly
+    row.addEventListener('click', (e) => {
+      if (e.target.closest('.dish-pairing-action')) return;
+      haptics.tap(10);
+      openDishDetail(pDish);
+    });
+
+    els.dishPairingsList.appendChild(row);
+  });
+
+  attachSearchActionHandlers(els.dishPairingsList);
+}
+
+function syncDishDetailActions() {
+  if (!activeDetailDish) return;
+
+  const cartItem = state.cart.get(activeDetailDish.id);
+  const qty = cartItem ? cartItem.quantity : 0;
+
+  if (qty > 0) {
+    if (els.dishSheetAddBtn) els.dishSheetAddBtn.style.display = 'none';
+    if (els.dishSheetStepper) {
+      els.dishSheetStepper.style.display = 'inline-flex';
+      if (els.dishSheetQtyVal) els.dishSheetQtyVal.textContent = qty;
+    }
+  } else {
+    if (els.dishSheetStepper) els.dishSheetStepper.style.display = 'none';
+    if (els.dishSheetAddBtn) els.dishSheetAddBtn.style.display = 'inline-flex';
+  }
+
+  if (els.dishPairingsList) {
+    const actionContainers = els.dishPairingsList.querySelectorAll('.dish-pairing-action');
+    actionContainers.forEach(container => {
+      const pairingId = parseInt(container.getAttribute('data-pairing-action'), 10);
+      const item = state.cart.get(pairingId);
+      const pairingQty = item ? item.quantity : 0;
+      container.innerHTML = renderRowActionButton(pairingId, pairingQty);
+      attachSearchActionHandlers(container);
+    });
+  }
+}
+
+function renderDishDetail(dish) {
+  if (!dish) return;
+  activeDetailDish = dish;
+
+  if (els.dishSheetImg) {
+    delete els.dishSheetImg.dataset.fallbackApplied;
+    els.dishSheetImg.alt = dish.name;
+    els.dishSheetImg.src = getHighResUrl(dish);
+    bindImageReveal(els.dishSheetImg, els.dishSheetImg.parentElement);
+  }
+  if (els.dishSheetDietDot) {
+    els.dishSheetDietDot.className = `diet-dot ${dish.veg ? 'veg' : 'non-veg'}`;
+  }
+  if (els.dishSheetCategory) {
+    els.dishSheetCategory.textContent = dish.category || 'Curated Offering';
+  }
+  if (els.dishSheetName) {
+    els.dishSheetName.textContent = dish.name;
+  }
+  if (els.dishSheetDesc) {
+    els.dishSheetDesc.textContent = dish.description || dish.flavorNote || '';
+  }
+  if (els.dishSheetPrep) {
+    const prepStr = dish.prepTime || '15 min';
+    els.dishSheetPrep.textContent = prepStr.startsWith('~') ? prepStr : `~${prepStr}`;
+  }
+  if (els.dishSheetPortion) {
+    els.dishSheetPortion.textContent = dish.serves || 'Serves 1';
+  }
+  if (els.dishSheetPrice) {
+    els.dishSheetPrice.textContent = `₹${dish.price}`;
+  }
+
+  renderSpiceIndicator(dish.spiceLevel);
+  renderDishPairings(dish);
+  syncDishDetailActions();
+
+  if (els.dishSheetBody) {
+    els.dishSheetBody.scrollTop = 0;
+  }
+}
+
+function openDishDetail(dish) {
+  if (!els.dishDetailBackdrop || !dish) return;
+  haptics.tap(12);
+
+  renderDishDetail(dish);
+
+  if (els.dishDetailSheet) {
+    els.dishDetailSheet.style.transform = '';
+    els.dishDetailSheet.style.transition = '';
+  }
+
+  els.dishDetailBackdrop.classList.add('open');
+  els.dishDetailBackdrop.setAttribute('aria-hidden', 'false');
+
+  document.documentElement.style.overflow = 'hidden';
+  document.body.style.overflow = 'hidden';
+
+  state.isPaused = true;
+  state.currentSpeed = 0;
+}
+
+function closeDishDetail() {
+  if (!els.dishDetailBackdrop || !els.dishDetailBackdrop.classList.contains('open')) return;
+  haptics.tap(8);
+
+  activeDetailDish = null;
+  els.dishDetailBackdrop.classList.remove('open');
+  els.dishDetailBackdrop.setAttribute('aria-hidden', 'true');
+
+  if (els.dishDetailSheet) {
+    els.dishDetailSheet.style.transform = '';
+    els.dishDetailSheet.style.transition = '';
+  }
+
+  if (!els.searchModalBackdrop || !els.searchModalBackdrop.classList.contains('open')) {
+    document.documentElement.style.overflow = '';
+    document.body.style.overflow = '';
+  }
+
+  if (!state.isManualPaused && !state.isLocked && !state.isPinnedByClick && !state.isCenterpieceHovered && (!els.orderDrawer || !els.orderDrawer.classList.contains('open'))) {
+    state.isPaused = false;
+  }
+}
+
+if (els.dishSheetCloseBtn) {
+  els.dishSheetCloseBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    closeDishDetail();
+  });
+}
+
+if (els.dishDetailBackdrop) {
+  els.dishDetailBackdrop.addEventListener('click', (e) => {
+    if (e.target === els.dishDetailBackdrop) {
+      closeDishDetail();
+    }
+  });
+}
+
+if (els.dishSheetAddBtn) {
+  els.dishSheetAddBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (!activeDetailDish) return;
+    addToOrder(activeDetailDish, 1);
+  });
+}
+
+if (els.dishSheetPlusBtn) {
+  els.dishSheetPlusBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (!activeDetailDish) return;
+    addToOrder(activeDetailDish, 1);
+  });
+}
+
+if (els.dishSheetMinusBtn) {
+  els.dishSheetMinusBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (!activeDetailDish) return;
+    updateItemQuantity(activeDetailDish.id, -1);
+  });
+}
+
+// Downward swipe gesture on the sheet handle to close cleanly
+if (els.dishSheetHandle && els.dishDetailSheet) {
+  let sheetSwipeStartY = 0;
+  let sheetSwipeDeltaY = 0;
+  let isSheetSwiping = false;
+
+  els.dishSheetHandle.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('#dishSheetCloseBtn')) return;
+    isSheetSwiping = true;
+    sheetSwipeStartY = e.clientY;
+    sheetSwipeDeltaY = 0;
+    els.dishDetailSheet.style.transition = 'none';
+    if (els.dishSheetHandle.setPointerCapture) {
+      try { els.dishSheetHandle.setPointerCapture(e.pointerId); } catch (_) {}
+    }
+  });
+
+  els.dishSheetHandle.addEventListener('pointermove', (e) => {
+    if (!isSheetSwiping) return;
+    const dy = e.clientY - sheetSwipeStartY;
+    sheetSwipeDeltaY = dy > 0 ? dy : 0;
+    els.dishDetailSheet.style.transform = `translateY(${sheetSwipeDeltaY}px)`;
+  });
+
+  const endSheetSwipe = () => {
+    if (!isSheetSwiping) return;
+    isSheetSwiping = false;
+    els.dishDetailSheet.style.transition = '';
+    if (sheetSwipeDeltaY > 75) {
+      closeDishDetail();
+    } else {
+      els.dishDetailSheet.style.transform = '';
+    }
+    sheetSwipeDeltaY = 0;
+  };
+
+  els.dishSheetHandle.addEventListener('pointerup', endSheetSwipe);
+  els.dishSheetHandle.addEventListener('pointercancel', endSheetSwipe);
+}
+
 window.addEventListener('keydown', (e) => {
   // Open search on '/' (unless in input/textarea) or Cmd/Ctrl + K
   const isTyping = ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName);
@@ -1783,6 +2153,7 @@ window.addEventListener('keydown', (e) => {
     openSearch();
   }
   if (e.key === 'Escape') {
+    closeDishDetail();
     closeSearch();
     closeDrawer();
     unlockAndResume();
@@ -1803,9 +2174,15 @@ document.getElementById('brandHome').addEventListener('click', (e) => {
 // Global Error Image Fallback Handler
 // ============================================================================
 window.addEventListener('error', (e) => {
-  if (e.target && e.target.tagName === 'IMG') {
-    e.target.onerror = null;
-    e.target.src = FALLBACK_IMAGE_URL;
+  const img = e.target;
+  if (img && img.tagName === 'IMG') {
+    if (!img.dataset.fallbackApplied) {
+      img.dataset.fallbackApplied = '1';
+      img.src = FALLBACK_IMAGE_URL;
+    } else {
+      img.classList.add('is-loaded');
+      if (img.parentElement) img.parentElement.classList.add('is-img-loaded');
+    }
   }
 }, true);
 

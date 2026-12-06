@@ -21,9 +21,12 @@ export const DISHES = [
     takeout: true,
     veg: true,
     prepTime: "8 min",
+    serves: "Serves 1",
+    spiceLevel: 2,
+    pairings: [41, 44],
     calories: "280 kcal",
     pairing: "Kulhad Masala Chai",
-    imageId: "photo-1541592106381-b31e9677c0e5"
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Vada_Pav-Indian_street_food.JPG/960px-Vada_Pav-Indian_street_food.JPG"
   },
   {
     id: 2,
@@ -37,9 +40,12 @@ export const DISHES = [
     takeout: true,
     veg: true,
     prepTime: "6 min",
+    serves: "Serves 1–2",
+    spiceLevel: 1,
+    pairings: [44, 42],
     calories: "260 kcal",
     pairing: "Kokum & Cumin Spiced Soda",
-    imageId: "photo-1606491956689-2ea866880c84"
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Papri_Chaat_-_Alipore_-_Kolkata_2013-02-10_4941.JPG/960px-Papri_Chaat_-_Alipore_-_Kolkata_2013-02-10_4941.JPG"
   },
   {
     id: 3,
@@ -53,9 +59,12 @@ export const DISHES = [
     takeout: true,
     veg: true,
     prepTime: "5 min",
+    serves: "8 Puris",
+    spiceLevel: 2,
+    pairings: [42, 41],
     calories: "180 kcal",
     pairing: "Alphonso Mango Lassi",
-    imageId: "photo-1601050690597-df0568f70950"
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Pani_Puri1.JPG/960px-Pani_Puri1.JPG"
   },
   {
     id: 4,
@@ -69,9 +78,12 @@ export const DISHES = [
     takeout: true,
     veg: false,
     prepTime: "12 min",
+    serves: "Serves 1",
+    spiceLevel: 2,
+    pairings: [44, 41],
     calories: "440 kcal",
     pairing: "Kokum & Cumin Spiced Soda",
-    imageId: "photo-1626082927389-6cd097cdc6ec"
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Chicken-kathi-roll-recipe.jpg/960px-Chicken-kathi-roll-recipe.jpg"
   },
   {
     id: 5,
@@ -85,9 +97,12 @@ export const DISHES = [
     takeout: true,
     veg: true,
     prepTime: "8 min",
+    serves: "Serves 1–2",
+    spiceLevel: 2,
+    pairings: [41, 42],
     calories: "380 kcal",
     pairing: "Kulhad Masala Chai",
-    imageId: "photo-1601050690117-94f5f6fa8bd7"
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Dahi_Samosa_Chaat.jpg/960px-Dahi_Samosa_Chaat.jpg"
   },
   {
     id: 6,
@@ -101,9 +116,12 @@ export const DISHES = [
     takeout: true,
     veg: true,
     prepTime: "10 min",
+    serves: "Serves 2",
+    spiceLevel: 2,
+    pairings: [42, 44],
     calories: "420 kcal",
     pairing: "Alphonso Mango Lassi",
-    imageId: "photo-1585937421612-70a008356fbe"
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Bhaji_pav_2.jpg/960px-Bhaji_pav_2.jpg"
   },
   {
     id: 7,
@@ -117,9 +135,12 @@ export const DISHES = [
     takeout: true,
     veg: true,
     prepTime: "10 min",
+    serves: "Serves 1–2",
+    spiceLevel: 2,
+    pairings: [44, 41],
     calories: "310 kcal",
     pairing: "Kokum & Cumin Spiced Soda",
-    imageId: "photo-1540420773420-3366772f4999"
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Aloo_Tikki_served_with_chutneys.jpg/960px-Aloo_Tikki_served_with_chutneys.jpg"
   },
   {
     id: 8,
@@ -133,9 +154,12 @@ export const DISHES = [
     takeout: true,
     veg: false,
     prepTime: "14 min",
+    serves: "Serves 2",
+    spiceLevel: 3,
+    pairings: [43, 41],
     calories: "490 kcal",
     pairing: "Royal Shahi Thandai",
-    imageId: "photo-1555939594-58d7cb561ad1"
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Keema_Pao_with_Hari_Chutney.jpg/960px-Keema_Pao_with_Hari_Chutney.jpg"
   },
 
   // --- 2. Dosas & Regional Breads (8) ---
@@ -151,9 +175,12 @@ export const DISHES = [
     takeout: true,
     veg: true,
     prepTime: "12 min",
+    serves: "Serves 1",
+    spiceLevel: 2,
+    pairings: [41, 42],
     calories: "360 kcal",
     pairing: "Kulhad Masala Chai",
-    imageId: "photo-1546833999-b9f581a1996d"
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Mysore_Masala_Dosa_2026_02.jpg/960px-Mysore_Masala_Dosa_2026_02.jpg"
   },
   {
     id: 10,
@@ -167,9 +194,12 @@ export const DISHES = [
     takeout: true,
     veg: true,
     prepTime: "12 min",
+    serves: "Serves 1",
+    spiceLevel: 1,
+    pairings: [41, 37],
     calories: "410 kcal",
     pairing: "Kulhad Masala Chai",
-    imageId: "photo-1589301760014-d929f3979dbc"
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Benne_dosa_at_hotel_halli_mane.jpg/960px-Benne_dosa_at_hotel_halli_mane.jpg"
   },
   {
     id: 11,
@@ -183,9 +213,12 @@ export const DISHES = [
     takeout: true,
     veg: false,
     prepTime: "14 min",
+    serves: "Serves 1",
+    spiceLevel: 3,
+    pairings: [44, 42],
     calories: "480 kcal",
     pairing: "Kokum & Cumin Spiced Soda",
-    imageId: "photo-1626777552726-4a6b54c97e46"
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Chicken_Masala_Dosa.jpg/960px-Chicken_Masala_Dosa.jpg"
   },
   {
     id: 12,
@@ -199,9 +232,12 @@ export const DISHES = [
     takeout: true,
     veg: true,
     prepTime: "12 min",
+    serves: "Serves 1",
+    spiceLevel: 1,
+    pairings: [41, 38],
     calories: "320 kcal",
     pairing: "Kulhad Masala Chai",
-    imageId: "photo-1541529086526-db283c563270"
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Rava_Dosa.jpg/960px-Rava_Dosa.jpg"
   },
   {
     id: 13,
@@ -215,9 +251,12 @@ export const DISHES = [
     takeout: true,
     veg: true,
     prepTime: "14 min",
+    serves: "Serves 2",
+    spiceLevel: 2,
+    pairings: [42, 44],
     calories: "510 kcal",
     pairing: "Alphonso Mango Lassi",
-    imageId: "photo-1596797038530-2c107229654b"
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Chole_Kulche_%28Indian_Food%29.jpg/960px-Chole_Kulche_%28Indian_Food%29.jpg"
   },
   {
     id: 14,
@@ -231,9 +270,12 @@ export const DISHES = [
     takeout: true,
     veg: false,
     prepTime: "15 min",
+    serves: "Serves 2",
+    spiceLevel: 2,
+    pairings: [43, 30],
     calories: "460 kcal",
     pairing: "Royal Shahi Thandai",
-    imageId: "photo-1544025162-d76694265947"
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Pakistani_Food_Beef_Kabobs.jpg/960px-Pakistani_Food_Beef_Kabobs.jpg"
   },
   {
     id: 15,
@@ -247,9 +289,12 @@ export const DISHES = [
     takeout: true,
     veg: true,
     prepTime: "10 min",
+    serves: "3 Pieces",
+    spiceLevel: 0,
+    pairings: [29, 28],
     calories: "380 kcal",
     pairing: "Alphonso Mango Lassi",
-    imageId: "photo-1509440159596-0249088772ff"
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Garlic_Naan_and_Plain_Naan.jpg/960px-Garlic_Naan_and_Plain_Naan.jpg"
   },
   {
     id: 16,
@@ -263,9 +308,12 @@ export const DISHES = [
     takeout: true,
     veg: false,
     prepTime: "12 min",
+    serves: "Serves 1–2",
+    spiceLevel: 2,
+    pairings: [41, 35],
     calories: "430 kcal",
     pairing: "Kulhad Masala Chai",
-    imageId: "photo-1504674900247-0877df9cc836"
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Keralam_special_Parotta_with_beef_roast.jpg/960px-Keralam_special_Parotta_with_beef_roast.jpg"
   },
 
   // --- 3. Clay Oven Tandoor & Burgers (8) ---
@@ -281,9 +329,12 @@ export const DISHES = [
     takeout: true,
     veg: false,
     prepTime: "14 min",
+    serves: "Serves 1",
+    spiceLevel: 2,
+    pairings: [44, 24],
     calories: "590 kcal",
     pairing: "Kokum & Cumin Spiced Soda",
-    imageId: "photo-1568901346375-23c9450c58cd"
+    imageUrl: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=700&q=80&auto=format&fit=crop"
   },
   {
     id: 18,
@@ -297,9 +348,12 @@ export const DISHES = [
     takeout: true,
     veg: true,
     prepTime: "12 min",
+    serves: "Serves 1",
+    spiceLevel: 2,
+    pairings: [42, 24],
     calories: "510 kcal",
     pairing: "Alphonso Mango Lassi",
-    imageId: "photo-1550547660-d9450f859349"
+    imageUrl: "https://images.unsplash.com/photo-1550547660-d9450f859349?w=700&q=80&auto=format&fit=crop"
   },
   {
     id: 19,
@@ -313,9 +367,12 @@ export const DISHES = [
     takeout: true,
     veg: false,
     prepTime: "16 min",
+    serves: "Serves 2",
+    spiceLevel: 2,
+    pairings: [15, 44],
     calories: "420 kcal",
     pairing: "Kokum & Cumin Spiced Soda",
-    imageId: "photo-1599488615731-7e5c2823ff28"
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Chicken_Tikka_1.jpg/960px-Chicken_Tikka_1.jpg"
   },
   {
     id: 20,
@@ -329,9 +386,12 @@ export const DISHES = [
     takeout: true,
     veg: true,
     prepTime: "14 min",
+    serves: "Serves 2",
+    spiceLevel: 1,
+    pairings: [15, 43],
     calories: "380 kcal",
     pairing: "Royal Shahi Thandai",
-    imageId: "photo-1567188040759-fb8a883dc6d8"
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Paneer_tikka.jpg/960px-Paneer_tikka.jpg"
   },
   {
     id: 21,
@@ -345,9 +405,12 @@ export const DISHES = [
     takeout: true,
     veg: false,
     prepTime: "16 min",
+    serves: "Serves 2",
+    spiceLevel: 2,
+    pairings: [43, 26],
     calories: "460 kcal",
     pairing: "Royal Shahi Thandai",
-    imageId: "photo-1558030006-450675393462"
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Galouti_Kebab.jpg/960px-Galouti_Kebab.jpg"
   },
   {
     id: 22,
@@ -361,9 +424,12 @@ export const DISHES = [
     takeout: true,
     veg: false,
     prepTime: "15 min",
+    serves: "Serves 1",
+    spiceLevel: 2,
+    pairings: [44, 24],
     calories: "620 kcal",
     pairing: "Kokum & Cumin Spiced Soda",
-    imageId: "photo-1571091718767-18b5b1457add"
+    imageUrl: "https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=700&q=80&auto=format&fit=crop"
   },
   {
     id: 23,
@@ -377,9 +443,12 @@ export const DISHES = [
     takeout: true,
     veg: false,
     prepTime: "18 min",
+    serves: "Serves 2",
+    spiceLevel: 3,
+    pairings: [15, 44],
     calories: "480 kcal",
     pairing: "Kokum & Cumin Spiced Soda",
-    imageId: "photo-1518492104633-130d0cc84637"
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Grilled_Tandoori_chicken.jpg/960px-Grilled_Tandoori_chicken.jpg"
   },
   {
     id: 24,
@@ -393,9 +462,12 @@ export const DISHES = [
     takeout: true,
     veg: true,
     prepTime: "10 min",
+    serves: "Serves 2",
+    spiceLevel: 1,
+    pairings: [41, 29],
     calories: "240 kcal",
     pairing: "Kulhad Masala Chai",
-    imageId: "photo-1512621776951-a57141f2eefd"
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Crispy_Spiced_Indian_Okra_Fries_%28Kurkuri_Bhindi%29.jpg/960px-Crispy_Spiced_Indian_Okra_Fries_%28Kurkuri_Bhindi%29.jpg"
   },
 
   // --- 4. Royal Biryanis & Curries (12) ---
@@ -411,9 +483,12 @@ export const DISHES = [
     takeout: true,
     veg: false,
     prepTime: "20 min",
+    serves: "Serves 2",
+    spiceLevel: 3,
+    pairings: [43, 21],
     calories: "780 kcal",
     pairing: "Royal Shahi Thandai",
-    imageId: "photo-1563379091339-03b21ab4a4f8"
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Hyderabadi_Mutton_Biryani.jpg/960px-Hyderabadi_Mutton_Biryani.jpg"
   },
   {
     id: 26,
@@ -427,9 +502,12 @@ export const DISHES = [
     takeout: true,
     veg: false,
     prepTime: "18 min",
+    serves: "Serves 2",
+    spiceLevel: 2,
+    pairings: [42, 19],
     calories: "680 kcal",
     pairing: "Alphonso Mango Lassi",
-    imageId: "photo-1589301760014-d929f3979dbc"
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Chicken_Dum_Biryani_03.jpg/960px-Chicken_Dum_Biryani_03.jpg"
   },
   {
     id: 27,
@@ -443,9 +521,12 @@ export const DISHES = [
     takeout: true,
     veg: true,
     prepTime: "16 min",
+    serves: "Serves 2",
+    spiceLevel: 1,
+    pairings: [42, 20],
     calories: "520 kcal",
     pairing: "Alphonso Mango Lassi",
-    imageId: "photo-1546069901-ba9599a7e63c"
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Vegetable_Biryani_001.JPG/960px-Vegetable_Biryani_001.JPG"
   },
   {
     id: 28,
@@ -459,9 +540,12 @@ export const DISHES = [
     takeout: true,
     veg: false,
     prepTime: "18 min",
+    serves: "Serves 2",
+    spiceLevel: 1,
+    pairings: [15, 44],
     calories: "710 kcal",
     pairing: "Garlic Butter Naan Basket",
-    imageId: "photo-1626777552726-4a6b54c97e46"
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Butter_Chicken_%26_Butter_Naan_-_Home_-_Chandigarh_-_India_-_0006.jpg/960px-Butter_Chicken_%26_Butter_Naan_-_Home_-_Chandigarh_-_India_-_0006.jpg"
   },
   {
     id: 29,
@@ -475,9 +559,12 @@ export const DISHES = [
     takeout: true,
     veg: true,
     prepTime: "14 min",
+    serves: "Serves 2",
+    spiceLevel: 1,
+    pairings: [15, 42],
     calories: "460 kcal",
     pairing: "Garlic Butter Naan Basket",
-    imageId: "photo-1585937421612-70a008356fbe"
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Punjabi_style_Dal_Makhani.jpg/960px-Punjabi_style_Dal_Makhani.jpg"
   },
   {
     id: 30,
@@ -491,9 +578,12 @@ export const DISHES = [
     takeout: true,
     veg: false,
     prepTime: "20 min",
+    serves: "Serves 2",
+    spiceLevel: 3,
+    pairings: [15, 43],
     calories: "640 kcal",
     pairing: "Roomali Roti with Seekh",
-    imageId: "photo-1603894584373-5ac82b2ae398"
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Rogan_Josh_Kashmiri.jpg/960px-Rogan_Josh_Kashmiri.jpg"
   },
   {
     id: 31,
@@ -507,9 +597,12 @@ export const DISHES = [
     takeout: true,
     veg: true,
     prepTime: "14 min",
+    serves: "Serves 2",
+    spiceLevel: 1,
+    pairings: [15, 42],
     calories: "520 kcal",
     pairing: "Garlic Butter Naan Basket",
-    imageId: "photo-1596797038530-2c107229654b"
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Shahi_panner.jpg/960px-Shahi_panner.jpg"
   },
   {
     id: 32,
@@ -523,9 +616,12 @@ export const DISHES = [
     takeout: true,
     veg: false,
     prepTime: "16 min",
+    serves: "Serves 2",
+    spiceLevel: 2,
+    pairings: [44, 16],
     calories: "480 kcal",
     pairing: "Kokum & Cumin Spiced Soda",
-    imageId: "photo-1565557623262-b51c2513a641"
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Goan_Prawns_Curry_%288714974660%29.jpg/960px-Goan_Prawns_Curry_%288714974660%29.jpg"
   },
   {
     id: 33,
@@ -539,9 +635,12 @@ export const DISHES = [
     takeout: true,
     veg: true,
     prepTime: "15 min",
+    serves: "Serves 2",
+    spiceLevel: 1,
+    pairings: [15, 38],
     calories: "530 kcal",
     pairing: "Garlic Butter Naan Basket",
-    imageId: "photo-1590759668628-05b0fc34bb70"
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Malai_Kofta_Garnished_and_Ready_to_Eat_India.jpg/960px-Malai_Kofta_Garnished_and_Ready_to_Eat_India.jpg"
   },
   {
     id: 34,
@@ -555,9 +654,12 @@ export const DISHES = [
     takeout: true,
     veg: true,
     prepTime: "12 min",
+    serves: "Serves 2",
+    spiceLevel: 2,
+    pairings: [42, 44],
     calories: "580 kcal",
     pairing: "Alphonso Mango Lassi",
-    imageId: "photo-1547592180-85f173990554"
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Chole_Bhature_from_Nagpur.JPG/960px-Chole_Bhature_from_Nagpur.JPG"
   },
   {
     id: 35,
@@ -571,9 +673,12 @@ export const DISHES = [
     takeout: true,
     veg: false,
     prepTime: "16 min",
+    serves: "Serves 2",
+    spiceLevel: 2,
+    pairings: [44, 39],
     calories: "490 kcal",
     pairing: "Kokum & Cumin Spiced Soda",
-    imageId: "photo-1553621042-f6e147245754"
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Meen_curry_2_%28cropped%29.JPG/960px-Meen_curry_2_%28cropped%29.JPG"
   },
   {
     id: 36,
@@ -587,9 +692,12 @@ export const DISHES = [
     takeout: true,
     veg: false,
     prepTime: "16 min",
+    serves: "Serves 2",
+    spiceLevel: 3,
+    pairings: [15, 43],
     calories: "510 kcal",
     pairing: "Garlic Butter Naan Basket",
-    imageId: "photo-1546549032-9571cd6b27df"
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Murgh_kadai_casserole.jpg/960px-Murgh_kadai_casserole.jpg"
   },
 
   // --- 5. Mithai & Desi Craft Coolers (8) ---
@@ -605,9 +713,12 @@ export const DISHES = [
     takeout: true,
     veg: true,
     prepTime: "6 min",
+    serves: "2 Pieces",
+    spiceLevel: 0,
+    pairings: [41, 29],
     calories: "320 kcal",
     pairing: "Kulhad Masala Chai",
-    imageId: "photo-1631452180519-c014fe946bc7"
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Ras_Malai_2.JPG/960px-Ras_Malai_2.JPG"
   },
   {
     id: 38,
@@ -621,9 +732,12 @@ export const DISHES = [
     takeout: true,
     veg: true,
     prepTime: "6 min",
+    serves: "2 Pieces",
+    spiceLevel: 0,
+    pairings: [41, 25],
     calories: "380 kcal",
     pairing: "Kulhad Masala Chai",
-    imageId: "photo-1533134242443-d4fd215305ad"
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Gulab_Jamun_1.jpg/960px-Gulab_Jamun_1.jpg"
   },
   {
     id: 39,
@@ -637,9 +751,12 @@ export const DISHES = [
     takeout: false,
     veg: true,
     prepTime: "4 min",
+    serves: "Serves 1",
+    spiceLevel: 0,
+    pairings: [44, 3],
     calories: "220 kcal",
     pairing: "Kokum & Cumin Spiced Soda",
-    imageId: "photo-1579372786545-d24232daf58c"
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Mango_Kulfi.jpg/960px-Mango_Kulfi.jpg"
   },
   {
     id: 40,
@@ -653,9 +770,12 @@ export const DISHES = [
     takeout: true,
     veg: true,
     prepTime: "8 min",
+    serves: "Serves 2",
+    spiceLevel: 0,
+    pairings: [41, 5],
     calories: "340 kcal",
     pairing: "Kulhad Masala Chai",
-    imageId: "photo-1587314168485-3236d6710814"
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Hot_Jalebi-MA10.jpg/960px-Hot_Jalebi-MA10.jpg"
   },
   {
     id: 41,
@@ -669,9 +789,12 @@ export const DISHES = [
     takeout: true,
     veg: true,
     prepTime: "5 min",
+    serves: "Serves 1",
+    spiceLevel: 0,
+    pairings: [1, 40],
     calories: "140 kcal",
     pairing: "Mumbai Masala Vada Pav",
-    imageId: "photo-1576092768241-dec231879fc3"
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Kulhad_chai.jpg/960px-Kulhad_chai.jpg"
   },
   {
     id: 42,
@@ -685,9 +808,12 @@ export const DISHES = [
     takeout: true,
     veg: true,
     prepTime: "4 min",
+    serves: "Serves 1",
+    spiceLevel: 0,
+    pairings: [34, 6],
     calories: "240 kcal",
     pairing: "Classic Dahi Papdi Chaat",
-    imageId: "photo-1497534446932-c925b458314e"
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Mango_Lassi_.jpg/960px-Mango_Lassi_.jpg"
   },
   {
     id: 43,
@@ -701,9 +827,12 @@ export const DISHES = [
     takeout: true,
     veg: true,
     prepTime: "5 min",
+    serves: "Serves 1",
+    spiceLevel: 0,
+    pairings: [25, 21],
     calories: "260 kcal",
     pairing: "Hyderabadi Dum Gosht Biryani",
-    imageId: "photo-1536256263959-770b48d82b0a"
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Thandai_%28Spiced_Indian_Milk_Drink%29.JPG/960px-Thandai_%28Spiced_Indian_Milk_Drink%29.JPG"
   },
   {
     id: 44,
@@ -717,16 +846,34 @@ export const DISHES = [
     takeout: true,
     veg: true,
     prepTime: "4 min",
+    serves: "Serves 1",
+    spiceLevel: 0,
+    pairings: [2, 32],
     calories: "90 kcal",
     pairing: "Mumbai Masala Vada Pav",
-    imageId: "photo-1514362545857-3bc16c4c7d1b"
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Solkadhi.jpg/960px-Solkadhi.jpg"
   }
 ];
 
-export function getThumbnailUrl(imageId) {
-  return `https://images.unsplash.com/${imageId}?w=280&q=75&auto=format&fit=crop`;
+export function getThumbnailUrl(dishOrUrl) {
+  const raw = typeof dishOrUrl === 'object' && dishOrUrl !== null
+    ? (dishOrUrl.imageUrl || dishOrUrl.imageId || '')
+    : (dishOrUrl || '');
+  if (!raw) return FALLBACK_IMAGE_URL;
+  if (raw.includes('thumb.wikimedia.org')) {
+    return raw.replace('/960px-', '/330px-');
+  }
+  if (raw.startsWith('http')) {
+    return raw.replace('w=700', 'w=320');
+  }
+  return `https://images.unsplash.com/${raw}?w=320&q=75&auto=format&fit=crop`;
 }
 
-export function getHighResUrl(imageId) {
-  return `https://images.unsplash.com/${imageId}?w=700&q=85&auto=format&fit=crop`;
+export function getHighResUrl(dishOrUrl) {
+  const raw = typeof dishOrUrl === 'object' && dishOrUrl !== null
+    ? (dishOrUrl.imageUrl || dishOrUrl.imageId || '')
+    : (dishOrUrl || '');
+  if (!raw) return FALLBACK_IMAGE_URL;
+  if (raw.startsWith('http')) return raw;
+  return `https://images.unsplash.com/${raw}?w=700&q=85&auto=format&fit=crop`;
 }
